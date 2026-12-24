@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/figtree";
+
+/*
+  Tidewell storefront design tokens (Pen Technologies warm white and brown theme).
+  ink    #2B1D14  espresso: text and primary buttons
+  bar    #3B2618  dark brown: top bar
+  page   #FAF7F2  warm white page, paper = white cards
+  wine   #8B5A2B  brown accent: calls to action, active states
+  rose   #C9974F  caramel brass: highlights on dark surfaces
+*/
+@theme {
+  --color-ink: #2b1d14;
+  --color-ink-soft: #4a3426;
+  --color-bar: #3b2618;
+  --color-page: #faf7f2;
+  --color-paper: #ffffff;
+  --color-mist: #f3ece2;
+  --color-line: #e8ded1;
+  --color-slate: #7a6758;
+  --color-wine: #8b5a2b;
+  --color-wine-dark: #3b2618;
+  --color-wine-light: #f3e6d3;
+  --color-rose: #c9974f;
+  --color-sage: #3f7a4f;
+  --color-ok: #3f7a4f;
+  --color-warn: #a86410;
+  --color-bad: #a3392f;
+  --color-info: #2f5d8a;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --shadow-lift: 0 1px 2px rgb(59 38 24 / 0.06), 0 8px 24px -12px rgb(59 38 24 / 0.2);
+  --shadow-float: 0 2px 6px rgb(59 38 24 / 0.08), 0 24px 48px -16px rgb(59 38 24 / 0.34);
+  --animate-rise: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  --animate-fade: fade 0.25s ease backwards;
+  --animate-pop: pop 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { @apply bg-page text-ink font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-display; letter-spacing: -0.02em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  fieldset { min-width: 0; }
+  :focus-visible { outline: 2px solid var(--color-wine); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: var(--color-wine-light); color: var(--color-ink); }
+}
+
+@layer components {
+  .num { font-variant-numeric: tabular-nums; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-[10px] px-4 h-11 text-[15px] font-semibold transition-colors disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap; }
+  .btn-sm { @apply h-9 px-3 text-sm rounded-lg; }
+  .btn-primary { @apply bg-ink text-white hover:bg-ink-soft; }
+  .btn-wine { @apply bg-wine text-white hover:bg-wine-dark; }
+  .btn-ghost { @apply text-ink hover:bg-mist; }
+  .btn-outline { @apply border border-line bg-paper text-ink hover:border-ink/40; }
+  .field { @apply block w-full rounded-[10px] border border-line bg-paper px-3.5 h-11 text-[15px] text-ink placeholder:text-slate/70 transition-colors hover:border-ink/30 focus:border-ink focus:outline-none; }
+  textarea.field { @apply h-auto py-2.5 leading-relaxed; }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full bg-mist px-3 h-8 text-sm text-ink; }
+  .card { @apply rounded-2xl bg-paper border border-line; }
+  .eyebrow { @apply text-sm font-semibold text-wine; }
+  .grid > * { min-width: 0; }
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+@keyframes selpop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+/* Range slider used by the estimate calculator: filled track up to the thumb (via --fill). */
+.range { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; cursor: pointer; }
+.range::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; background: linear-gradient(to right, var(--color-wine) var(--fill, 50%), var(--color-line) var(--fill, 50%)); }
+.range::-moz-range-track { height: 8px; border-radius: 999px; background: var(--color-line); }
+.range::-moz-range-progress { height: 8px; border-radius: 999px; background: var(--color-wine); }
+.range::-webkit-slider-thumb { -webkit-appearance: none; height: 24px; width: 24px; margin-top: -8px; border-radius: 999px; background: #fff; border: 2px solid var(--color-wine); box-shadow: 0 2px 6px rgb(59 38 24 / 0.25); transition: transform .15s; }
+.range::-moz-range-thumb { height: 20px; width: 20px; border-radius: 999px; background: #fff; border: 2px solid var(--color-wine); box-shadow: 0 2px 6px rgb(59 38 24 / 0.25); }
+.range:active::-webkit-slider-thumb { transform: scale(1.12); }
+.range:focus-visible { outline: none; }
+.range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 6px rgb(139 90 43 / 0.2); }
+.range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 6px rgb(139 90 43 / 0.2); }
+@media print { header, footer, .no-print { display: none !important; } body { background: #fff; } }
+@keyframes slidein { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Dual-thumb GSM range: two overlaid range inputs, only the thumbs take pointer events. */
+.dual { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-appearance: none; appearance: none; background: transparent; pointer-events: none; margin: 0; }
+.dual::-webkit-slider-runnable-track { background: transparent; height: 28px; }
+.dual::-moz-range-track { background: transparent; }
+.dual::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; height: 22px; width: 22px; margin-top: 3px; border-radius: 999px; background: #fff; border: 2px solid var(--color-wine); box-shadow: 0 2px 6px rgb(59 38 24 / 0.25); cursor: grab; }
+.dual::-moz-range-thumb { pointer-events: auto; height: 18px; width: 18px; border-radius: 999px; background: #fff; border: 2px solid var(--color-wine); cursor: grab; }
+.dual:focus-visible { outline: none; }
+.dual:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 6px rgb(139 90 43 / 0.22); }
+@media print { .print-sheet { display: block !important; } }
+
+/* storefront extras */
+.no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
+.img-fade { animation: fade 0.35s ease backwards; }
